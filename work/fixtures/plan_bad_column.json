@@ -1,0 +1,16 @@
+{
+  "case_id": "selftest-bad-column",
+  "input": {"kind": "file", "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/iris_like.csv"},
+  "clean": [
+    {"op": "drop_duplicates", "reason": "exact duplicates"}
+  ],
+  "stats": {
+    "group_compare": {"group_col": "species", "value_cols": ["nonexistent_col"],
+                      "alpha": 0.05, "describe": true}
+  },
+  "figures": [],
+  "report": {"template": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/submission/templates/report_template.md",
+             "title": "Bad-column self-test"},
+  "output_contract": {},
+  "uncertainty": "self-test of the missing-column failure path"
+}

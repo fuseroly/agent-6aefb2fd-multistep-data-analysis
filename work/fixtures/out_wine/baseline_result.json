@@ -1,0 +1,16 @@
+{
+  "mode": "naive-baseline",
+  "actions": [
+    "read table",
+    "df.dropna()",
+    "df.describe()",
+    "one box plot when a group column is requested"
+  ],
+  "assumptions_tested": 0,
+  "roundtrip_checks": 0,
+  "cleaning_ledger": "none (silent df.dropna())",
+  "rows_raw": 179,
+  "rows_dropped_implicitly": 1,
+  "figures": 1,
+  "status": "ok"
+}

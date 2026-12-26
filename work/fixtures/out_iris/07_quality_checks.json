@@ -1,0 +1,58 @@
+[
+  {
+    "check": "row_accounting",
+    "expected": 150,
+    "actual": 150,
+    "pass": true
+  },
+  {
+    "check": "duplicates_removed",
+    "remaining": 0,
+    "pass": true
+  },
+  {
+    "check": "recompute:group_mean.species.setosa.sepal_length",
+    "reported": 4.963580315102157,
+    "recomputed": 4.963580315102157,
+    "pass": true
+  },
+  {
+    "check": "recompute:group_mean.species.versicolor.sepal_length",
+    "reported": 5.918369333087784,
+    "recomputed": 5.9183693330877825,
+    "pass": true
+  },
+  {
+    "check": "recompute:group_mean.species.virginica.sepal_length",
+    "reported": 6.587389656056675,
+    "recomputed": 6.587389656056675,
+    "pass": true
+  },
+  {
+    "check": "group_columns_present",
+    "columns": [
+      "species"
+    ],
+    "pass": true
+  },
+  {
+    "check": "vs_naive_baseline",
+    "baseline": {
+      "mode": "naive-baseline",
+      "actions": [
+        "read table",
+        "df.dropna()",
+        "df.describe()",
+        "one box plot when a group column is requested"
+      ],
+      "assumptions_tested": 0,
+      "roundtrip_checks": 0,
+      "cleaning_ledger": "none (silent df.dropna())",
+      "rows_raw": 153,
+      "rows_dropped_implicitly": 5,
+      "figures": 1,
+      "status": "ok"
+    },
+    "pass": true
+  }
+]

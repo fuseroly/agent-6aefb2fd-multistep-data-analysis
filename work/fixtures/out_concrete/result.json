@@ -1,0 +1,552 @@
+{
+  "case_id": "selftest-concrete",
+  "status": "success",
+  "skill": {
+    "name": "multistep-data-analysis",
+    "version": "1.0.0"
+  },
+  "started_at": "2026-12-26T11:23:41+00:00",
+  "finished_at": "2026-12-26T11:23:42+00:00",
+  "input": {
+    "kind": "file",
+    "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/concrete_like.csv",
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "bytes": 157941,
+    "sha256": "94941ac2eca8b1d272f31405ff4abcbc630acc614ed9f1d45e447e53e6c81b61",
+    "snapshot_copy": "raw/concrete_like.csv",
+    "header_row": true,
+    "n_rows": 1034,
+    "n_columns": 9
+  },
+  "data_dictionary": [
+    {
+      "column": "cement",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1030,
+      "numeric": true,
+      "min": 100.20749766628221,
+      "max": 499.76876368967515,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 196.41534108695996,
+      "q3": 402.92704986720094,
+      "iqr": 206.51170878024098,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -113.35222208340153,
+        712.6946130375625
+      ]
+    },
+    {
+      "column": "slag",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1030,
+      "numeric": true,
+      "min": 0.12846073997474505,
+      "max": 199.88178507753426,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 50.96673674980184,
+      "q3": 146.74521600850437,
+      "iqr": 95.77847925870253,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -92.70098213825196,
+        290.41293489655817
+      ]
+    },
+    {
+      "column": "ash",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1030,
+      "numeric": true,
+      "min": 0.18522134628098375,
+      "max": 199.94297021257856,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 47.262191997994066,
+      "q3": 144.5462609187385,
+      "iqr": 97.28406892074445,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -98.6639113831226,
+        290.47236429985514
+      ]
+    },
+    {
+      "column": "water",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1030,
+      "numeric": true,
+      "min": 120.0408745537313,
+      "max": 249.85222125091877,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 150.21999244631976,
+      "q3": 216.65881033431077,
+      "iqr": 66.43881788799101,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        50.561765614333254,
+        316.31703716629727
+      ]
+    },
+    {
+      "column": "superplasticizer",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 8,
+      "missing_pct": 0.774,
+      "unique": 1022,
+      "numeric": true,
+      "min": 0.028660002704415932,
+      "max": 29.985543305428482,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 7.94690534905706,
+      "q3": 22.075385158667704,
+      "iqr": 14.128479809610644,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -13.245814365358905,
+        43.26810487308367
+      ]
+    },
+    {
+      "column": "coarse",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1030,
+      "numeric": true,
+      "min": 600.6552445874052,
+      "max": 1199.9862122506165,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 755.5097334730142,
+      "q3": 1054.0175944991415,
+      "iqr": 298.50786102612733,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        307.7479419338232,
+        1501.7793860383326
+      ]
+    },
+    {
+      "column": "fine",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1030,
+      "numeric": true,
+      "min": 500.93742393662643,
+      "max": 999.3769028871064,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 631.4558437756414,
+      "q3": 874.3468995302374,
+      "iqr": 242.89105575459598,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        267.1192601437474,
+        1238.6834831621313
+      ]
+    },
+    {
+      "column": "age",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 99,
+      "numeric": true,
+      "min": 1.0,
+      "max": 99.0,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 25.0,
+      "q3": 74.75,
+      "iqr": 49.75,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -49.625,
+        149.375
+      ]
+    },
+    {
+      "column": "strength",
+      "dtype": "float64",
+      "n": 1034,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1028,
+      "numeric": true,
+      "min": 15.380995700741966,
+      "max": 120.0,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 34.97799269435567,
+      "q3": 47.200524017267604,
+      "iqr": 12.222531322911934,
+      "outlier_iqr15": 4,
+      "outlier_bounds": [
+        16.64419570998777,
+        65.5343210016355
+      ]
+    }
+  ],
+  "audit_summary": {
+    "n_rows": 1034,
+    "n_columns": 9,
+    "exact_duplicates": 4
+  },
+  "cleaning": {
+    "rules": [
+      {
+        "op": "drop_duplicates",
+        "reason": "exact duplicate mix records"
+      },
+      {
+        "op": "impute",
+        "columns": [
+          "superplasticizer"
+        ],
+        "strategy": "median",
+        "reason": "task asks to fill missing admixture with column median, recorded in ledger"
+      },
+      {
+        "op": "drop_outlier_iqr",
+        "columns": [
+          "strength"
+        ],
+        "mult": 1.5,
+        "reason": "remove implausible strength measurements beyond IQR bounds"
+      }
+    ],
+    "ledger": [
+      {
+        "op": "drop_duplicates",
+        "columns": [],
+        "reason": "exact duplicate mix records",
+        "before_rows": 1034,
+        "before_missing": {},
+        "after_rows": 1030,
+        "after_missing": {},
+        "rows_removed": 4
+      },
+      {
+        "op": "impute",
+        "columns": [
+          "superplasticizer"
+        ],
+        "reason": "task asks to fill missing admixture with column median, recorded in ledger",
+        "before_rows": 1030,
+        "before_missing": {
+          "superplasticizer": 8
+        },
+        "imputed_values": {
+          "superplasticizer": 15.280618423220929
+        },
+        "after_rows": 1030,
+        "after_missing": {
+          "superplasticizer": 0
+        },
+        "rows_removed": 0
+      },
+      {
+        "op": "drop_outlier_iqr",
+        "columns": [
+          "strength"
+        ],
+        "reason": "remove implausible strength measurements beyond IQR bounds",
+        "before_rows": 1030,
+        "before_missing": {
+          "strength": 0
+        },
+        "bounds": {
+          "strength": [
+            16.667986176069547,
+            65.5416101133969
+          ]
+        },
+        "after_rows": 1026,
+        "after_missing": {
+          "strength": 0
+        },
+        "rows_removed": 4
+      }
+    ]
+  },
+  "statistics": {
+    "correlation": {
+      "columns": [
+        "cement",
+        "age",
+        "strength"
+      ],
+      "method": "pearson",
+      "n": 1026,
+      "pairs": [
+        {
+          "x": "cement",
+          "y": "age",
+          "r": -0.08126555033566173,
+          "p": 0.009209679216410088
+        },
+        {
+          "x": "cement",
+          "y": "strength",
+          "r": 0.6924647833387967,
+          "p": 2.291131268013493e-147
+        },
+        {
+          "x": "age",
+          "y": "strength",
+          "r": 0.31408975149258767,
+          "p": 6.319942934695446e-25
+        }
+      ],
+      "skipped_non_numeric": [],
+      "status": "ok"
+    },
+    "regression": {
+      "y": "strength",
+      "X": [
+        "cement",
+        "age"
+      ],
+      "n": 1026,
+      "r2": 0.6175883360869785,
+      "adjusted_r2": 0.6168407082005405,
+      "rmse": 5.049804240928855,
+      "mae": 4.020418738857606,
+      "coefficients": [
+        {
+          "term": "intercept",
+          "estimate": 20.77722348876318,
+          "se": 0.53171101837179,
+          "t": 39.0761574819107,
+          "p": 4.156690168831481e-205
+        },
+        {
+          "term": "cement",
+          "estimate": 0.050583748928412775,
+          "se": 0.0013576314077704107,
+          "t": 37.25882344714214,
+          "p": 1.131683635158349e-192
+        },
+        {
+          "term": "age",
+          "estimate": 0.1064094359711993,
+          "se": 0.005536574497195953,
+          "t": 19.21936316852438,
+          "p": 1.5941510170885203e-70
+        }
+      ],
+      "residuals": {
+        "mean": 4.072116263420457e-15,
+        "sd": 5.052266959554124
+      }
+    }
+  },
+  "figures": [
+    {
+      "file": "05_figures/fig_01_scatter.png",
+      "kind": "scatter",
+      "spec": {
+        "kind": "scatter",
+        "x": "cement",
+        "y": "strength",
+        "title": "Strength vs cement (self-test)",
+        "xlabel": "Cement",
+        "ylabel": "Strength"
+      },
+      "n": 1026,
+      "aggregation": "raw points",
+      "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_concrete\\05_figures\\fig_01_scatter.png",
+      "status": "ok"
+    },
+    {
+      "file": "05_figures/fig_02_heatmap.png",
+      "kind": "heatmap",
+      "spec": {
+        "kind": "heatmap",
+        "columns": [
+          "cement",
+          "age",
+          "strength"
+        ],
+        "corr": "pearson"
+      },
+      "n": 1026,
+      "aggregation": {
+        "corr_method": "pearson",
+        "matrix": [
+          [
+            1.0,
+            -0.0813,
+            0.6925
+          ],
+          [
+            -0.0813,
+            1.0,
+            0.3141
+          ],
+          [
+            0.6925,
+            0.3141,
+            1.0
+          ]
+        ]
+      },
+      "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_concrete\\05_figures\\fig_02_heatmap.png",
+      "status": "ok"
+    }
+  ],
+  "report": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_concrete\\06_report.md",
+  "quality": {
+    "roundtrip_checks": [
+      {
+        "check": "row_accounting",
+        "expected": 1026,
+        "actual": 1026,
+        "pass": true
+      },
+      {
+        "check": "duplicates_removed",
+        "remaining": 0,
+        "pass": true
+      },
+      {
+        "check": "vs_naive_baseline",
+        "baseline": {
+          "mode": "naive-baseline",
+          "actions": [
+            "read table",
+            "df.dropna()",
+            "df.describe()",
+            "one box plot when a group column is requested"
+          ],
+          "assumptions_tested": 0,
+          "roundtrip_checks": 0,
+          "cleaning_ledger": "none (silent df.dropna())",
+          "rows_raw": 1034,
+          "rows_dropped_implicitly": 8,
+          "figures": 1,
+          "status": "ok"
+        },
+        "pass": true
+      }
+    ],
+    "vs_naive_baseline": {
+      "mode": "naive-baseline",
+      "actions": [
+        "read table",
+        "df.dropna()",
+        "df.describe()",
+        "one box plot when a group column is requested"
+      ],
+      "assumptions_tested": 0,
+      "roundtrip_checks": 0,
+      "cleaning_ledger": "none (silent df.dropna())",
+      "rows_raw": 1034,
+      "rows_dropped_implicitly": 8,
+      "figures": 1,
+      "status": "ok"
+    }
+  },
+  "anomalies": [],
+  "uncertainty": "synthetic self-test fixture; imputation is column-median and documented",
+  "change_records": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicate mix records",
+      "before_rows": 1034,
+      "before_missing": {},
+      "after_rows": 1030,
+      "after_missing": {},
+      "rows_removed": 4
+    },
+    {
+      "op": "impute",
+      "columns": [
+        "superplasticizer"
+      ],
+      "reason": "task asks to fill missing admixture with column median, recorded in ledger",
+      "before_rows": 1030,
+      "before_missing": {
+        "superplasticizer": 8
+      },
+      "imputed_values": {
+        "superplasticizer": 15.280618423220929
+      },
+      "after_rows": 1030,
+      "after_missing": {
+        "superplasticizer": 0
+      },
+      "rows_removed": 0
+    },
+    {
+      "op": "drop_outlier_iqr",
+      "columns": [
+        "strength"
+      ],
+      "reason": "remove implausible strength measurements beyond IQR bounds",
+      "before_rows": 1030,
+      "before_missing": {
+        "strength": 0
+      },
+      "bounds": {
+        "strength": [
+          16.667986176069547,
+          65.5416101133969
+        ]
+      },
+      "after_rows": 1026,
+      "after_missing": {
+        "strength": 0
+      },
+      "rows_removed": 4
+    }
+  ],
+  "sources": [
+    "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/concrete_like.csv"
+  ],
+  "numbers": {
+    "rows_raw": 1034,
+    "columns_raw": 9,
+    "rows_cleaned": 1026,
+    "rows_removed_total": 8,
+    "corr.cement.age.r": -0.08126555033566173,
+    "corr.cement.age.p": 0.009209679216410088,
+    "corr.cement.strength.r": 0.6924647833387967,
+    "corr.cement.strength.p": 2.291131268013493e-147,
+    "corr.age.strength.r": 0.31408975149258767,
+    "corr.age.strength.p": 6.319942934695446e-25,
+    "reg.intercept.estimate": 20.77722348876318,
+    "reg.intercept.p": 4.156690168831481e-205,
+    "reg.cement.estimate": 0.050583748928412775,
+    "reg.cement.p": 1.131683635158349e-192,
+    "reg.age.estimate": 0.1064094359711993,
+    "reg.age.p": 1.5941510170885203e-70,
+    "reg.r2": 0.6175883360869785,
+    "reg.rmse": 5.049804240928855,
+    "status": "success"
+  }
+}

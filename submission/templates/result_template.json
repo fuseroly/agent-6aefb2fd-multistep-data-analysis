@@ -1,0 +1,60 @@
+{
+  "_note": "result.json superset skeleton produced by scripts/analysis_core.py. Original output_contract fields from the case are merged in and must never be dropped.",
+  "case_id": "",
+  "status": "success",
+  "skill": {"name": "multistep-data-analysis", "version": "1.0.0"},
+  "started_at": "",
+  "finished_at": "",
+  "input": {
+    "kind": "file",
+    "file": "",
+    "encoding": "",
+    "delimiter": "",
+    "bytes": 0,
+    "sha256": "",
+    "snapshot_copy": "",
+    "n_rows": 0,
+    "n_columns": 0
+  },
+  "data_dictionary": [
+    {"column": "", "dtype": "", "n": 0, "missing": 0, "missing_pct": 0.0,
+     "unique": 0, "numeric": true, "min": 0.0, "max": 0.0, "zeros": 0,
+     "outlier_iqr15": 0, "outlier_bounds": [0.0, 0.0]}
+  ],
+  "audit_summary": {"n_rows": 0, "n_columns": 0, "exact_duplicates": 0},
+  "cleaning": {
+    "rules": [],
+    "ledger": [
+      {"op": "", "columns": [], "reason": "", "before_rows": 0,
+       "after_rows": 0, "rows_removed": 0}
+    ]
+  },
+  "statistics": {
+    "group_compare": [
+      {"group_col": "", "value_col": "", "alpha": 0.05, "n_groups": 0,
+       "groups": [], "n_per_group": {}, "normality": {},
+       "homoscedasticity": {"method": "levene", "p": 0.0, "equal_var_ok": true},
+       "test": {"method": "", "statistic": 0.0, "p": 0.0,
+                "effect_size": {"name": "", "value": 0.0}},
+       "decision_rule": "", "posthoc": [], "conclusion": "", "status": "ok"}
+    ],
+    "correlation": {"columns": [], "method": "pearson", "n": 0, "pairs": []},
+    "regression": {"y": "", "X": [], "n": 0, "r2": 0.0, "adjusted_r2": 0.0,
+                   "rmse": 0.0, "mae": 0.0, "coefficients": []}
+  },
+  "figures": [
+    {"file": "", "kind": "", "n": 0, "aggregation": {}, "status": "ok"}
+  ],
+  "report": "",
+  "quality": {
+    "roundtrip_checks": [
+      {"check": "row_accounting", "expected": 0, "actual": 0, "pass": true}
+    ],
+    "vs_naive_baseline": {"mode": "naive-baseline"}
+  },
+  "anomalies": [],
+  "uncertainty": "",
+  "change_records": [],
+  "sources": [],
+  "numbers": {}
+}

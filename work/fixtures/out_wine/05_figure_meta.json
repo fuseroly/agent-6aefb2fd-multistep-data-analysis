@@ -1,0 +1,29 @@
+[
+  {
+    "file": "05_figures/fig_01_box.png",
+    "kind": "box",
+    "spec": {
+      "kind": "box",
+      "x": "cultivar",
+      "y": "alcohol",
+      "title": "Alcohol by cultivar (self-test)",
+      "xlabel": "Cultivar",
+      "ylabel": "Alcohol"
+    },
+    "n": 178,
+    "aggregation": {
+      "per_group_n": [
+        59,
+        70,
+        48
+      ],
+      "per_group_median": [
+        13.67705695293227,
+        12.255539823212585,
+        13.081192810972503
+      ]
+    },
+    "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_wine\\05_figures\\fig_01_box.png",
+    "status": "ok"
+  }
+]

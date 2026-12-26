@@ -1,0 +1,474 @@
+{
+  "case_id": "selftest-wine",
+  "status": "success",
+  "skill": {
+    "name": "multistep-data-analysis",
+    "version": "1.0.0"
+  },
+  "started_at": "2026-12-26T11:23:46+00:00",
+  "finished_at": "2026-12-26T11:23:46+00:00",
+  "input": {
+    "kind": "sqlite",
+    "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/wine_like.db",
+    "bytes": 20480,
+    "sha256": "4beca6373b8aeb36dcdc17394e47a2ed23b1f888b02a3a75a0d16a3f49d77d04",
+    "snapshot_copy": "raw/wine_like.db",
+    "tables": [
+      "observations",
+      "batches"
+    ],
+    "schema": {
+      "observations": [
+        "id INTEGER",
+        "cultivar INTEGER",
+        "alcohol REAL",
+        "malic_acid REAL",
+        "ash REAL",
+        "proline REAL"
+      ],
+      "batches": [
+        "batch_id INTEGER",
+        "cultivar INTEGER",
+        "harvest_year INTEGER"
+      ]
+    },
+    "query": "SELECT * FROM observations",
+    "n_rows": 179,
+    "n_columns": 6
+  },
+  "data_dictionary": [
+    {
+      "column": "id",
+      "dtype": "int64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "numeric": true,
+      "min": 1.0,
+      "max": 178.0,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 44.5,
+      "q3": 133.5,
+      "iqr": 89.0,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -89.0,
+        267.0
+      ]
+    },
+    {
+      "column": "cultivar",
+      "dtype": "int64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "numeric": true,
+      "min": 1.0,
+      "max": 3.0,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.0,
+      "q3": 3.0,
+      "iqr": 2.0,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -2.0,
+        6.0
+      ]
+    },
+    {
+      "column": "alcohol",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 1,
+      "missing_pct": 0.559,
+      "unique": 177,
+      "numeric": true,
+      "min": 11.491704054463433,
+      "max": 15.316746831624256,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 12.391750359190228,
+      "q3": 13.493968037277746,
+      "iqr": 1.1022176780875181,
+      "outlier_iqr15": 1,
+      "outlier_bounds": [
+        10.73842384205895,
+        15.147294554409022
+      ]
+    },
+    {
+      "column": "malic_acid",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "numeric": true,
+      "min": 1.005094985003562,
+      "max": 4.997864441626756,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.7675328039770903,
+      "q3": 3.9431472714400604,
+      "iqr": 2.17561446746297,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -1.4958888972173647,
+        7.206568972634516
+      ]
+    },
+    {
+      "column": "ash",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "numeric": true,
+      "min": 2.0000131685562073,
+      "max": 2.99905406137388,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 2.2432229277173787,
+      "q3": 2.738752759563317,
+      "iqr": 0.49552983184593824,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        1.4999281799484714,
+        3.4820475073322243
+      ]
+    },
+    {
+      "column": "proline",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 173,
+      "numeric": true,
+      "min": -5.0,
+      "max": 1599.0,
+      "negatives": 1,
+      "zeros": 0,
+      "q1": 630.0,
+      "q3": 1257.0,
+      "iqr": 627.0,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -310.5,
+        2197.5
+      ]
+    }
+  ],
+  "audit_summary": {
+    "n_rows": 179,
+    "n_columns": 6,
+    "exact_duplicates": 1
+  },
+  "cleaning": {
+    "rules": [
+      {
+        "op": "drop_duplicates",
+        "reason": "exact duplicate observation rows"
+      }
+    ],
+    "ledger": [
+      {
+        "op": "drop_duplicates",
+        "columns": [],
+        "reason": "exact duplicate observation rows",
+        "before_rows": 179,
+        "before_missing": {},
+        "after_rows": 178,
+        "after_missing": {},
+        "rows_removed": 1
+      }
+    ]
+  },
+  "statistics": {
+    "group_compare": [
+      {
+        "group_col": "cultivar",
+        "value_col": "alcohol",
+        "alpha": 0.05,
+        "n_groups": 3,
+        "groups": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n_per_group": {
+          "1": 59,
+          "2": 70,
+          "3": 48
+        },
+        "normality": {
+          "1": {
+            "n": 59,
+            "method": "shapiro-wilk",
+            "W": 0.9913735924067872,
+            "p": 0.9515240291389042,
+            "normal": true
+          },
+          "2": {
+            "n": 70,
+            "method": "shapiro-wilk",
+            "W": 0.9835753180842138,
+            "p": 0.490533861671274,
+            "normal": true
+          },
+          "3": {
+            "n": 48,
+            "method": "shapiro-wilk",
+            "W": 0.98193895988954,
+            "p": 0.6611166210936359,
+            "normal": true
+          }
+        },
+        "homoscedasticity": {
+          "method": "levene",
+          "statistic": 2.3123272943016744,
+          "p": 0.10206636010610384,
+          "equal_var_ok": true
+        },
+        "test": {
+          "method": "one-way ANOVA",
+          "statistic": 128.30572023130787,
+          "p": 5.785495186207118e-35
+        },
+        "decision_rule": "all groups normal and homoscedastic -> one-way ANOVA",
+        "posthoc": [
+          {
+            "pair": [
+              "1",
+              "2"
+            ],
+            "method": "t-test + Bonferroni",
+            "p_raw": 6.4799936314831895e-31,
+            "p_adjusted": 1.943998089444957e-30,
+            "significant": true,
+            "effect_size": 2.727622086215522
+          },
+          {
+            "pair": [
+              "1",
+              "3"
+            ],
+            "method": "t-test + Bonferroni",
+            "p_raw": 5.833696646957548e-07,
+            "p_adjusted": 1.7501089940872645e-06,
+            "significant": true,
+            "effect_size": 1.034641579310918
+          },
+          {
+            "pair": [
+              "2",
+              "3"
+            ],
+            "method": "t-test + Bonferroni",
+            "p_raw": 1.1882446429923e-17,
+            "p_adjusted": 3.5647339289769e-17,
+            "significant": true,
+            "effect_size": -1.8976493442370432
+          }
+        ],
+        "multiplicity": {
+          "n_comparisons": 3,
+          "correction": "Bonferroni",
+          "alpha_family": 0.05
+        },
+        "conclusion": "significant difference (p<alpha)",
+        "status": "ok"
+      }
+    ],
+    "descriptive_groups": {
+      "group_col": "cultivar",
+      "value_cols": [
+        "alcohol"
+      ],
+      "per_group": {
+        "1": {
+          "n": 59,
+          "alcohol": {
+            "n": 59,
+            "missing": 0,
+            "mean": 13.679456424160838,
+            "sd": 0.5851710907560767,
+            "median": 13.67705695293227,
+            "q1": 13.321314491038478,
+            "q3": 14.047448592591973,
+            "min": 12.068366648737985,
+            "max": 15.316746831624256
+          }
+        },
+        "2": {
+          "n": 71,
+          "alcohol": {
+            "n": 70,
+            "missing": 1,
+            "mean": 12.311157215606093,
+            "sd": 0.41873955227344817,
+            "median": 12.255539823212585,
+            "q1": 11.998248649798283,
+            "q3": 12.575144300391512,
+            "min": 11.491704054463433,
+            "max": 13.32960945010935
+          }
+        },
+        "3": {
+          "n": 48,
+          "alcohol": {
+            "n": 48,
+            "missing": 0,
+            "mean": 13.131569921497862,
+            "sd": 0.45154393145232924,
+            "median": 13.081192810972503,
+            "q1": 12.880050201348773,
+            "q3": 13.427037476740548,
+            "min": 12.280383547923922,
+            "max": 14.230330787580364
+          }
+        }
+      }
+    }
+  },
+  "figures": [
+    {
+      "file": "05_figures/fig_01_box.png",
+      "kind": "box",
+      "spec": {
+        "kind": "box",
+        "x": "cultivar",
+        "y": "alcohol",
+        "title": "Alcohol by cultivar (self-test)",
+        "xlabel": "Cultivar",
+        "ylabel": "Alcohol"
+      },
+      "n": 178,
+      "aggregation": {
+        "per_group_n": [
+          59,
+          70,
+          48
+        ],
+        "per_group_median": [
+          13.67705695293227,
+          12.255539823212585,
+          13.081192810972503
+        ]
+      },
+      "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_wine\\05_figures\\fig_01_box.png",
+      "status": "ok"
+    }
+  ],
+  "report": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_wine\\06_report.md",
+  "quality": {
+    "roundtrip_checks": [
+      {
+        "check": "row_accounting",
+        "expected": 178,
+        "actual": 178,
+        "pass": true
+      },
+      {
+        "check": "duplicates_removed",
+        "remaining": 0,
+        "pass": true
+      },
+      {
+        "check": "recompute:group_mean.cultivar.1.alcohol",
+        "reported": 13.679456424160838,
+        "recomputed": 13.679456424160838,
+        "pass": true
+      },
+      {
+        "check": "recompute:group_mean.cultivar.2.alcohol",
+        "reported": 12.311157215606093,
+        "recomputed": 12.311157215606093,
+        "pass": true
+      },
+      {
+        "check": "recompute:group_mean.cultivar.3.alcohol",
+        "reported": 13.131569921497862,
+        "recomputed": 13.131569921497862,
+        "pass": true
+      },
+      {
+        "check": "group_columns_present",
+        "columns": [
+          "cultivar"
+        ],
+        "pass": true
+      },
+      {
+        "check": "vs_naive_baseline",
+        "baseline": {
+          "mode": "naive-baseline",
+          "actions": [
+            "read table",
+            "df.dropna()",
+            "df.describe()",
+            "one box plot when a group column is requested"
+          ],
+          "assumptions_tested": 0,
+          "roundtrip_checks": 0,
+          "cleaning_ledger": "none (silent df.dropna())",
+          "rows_raw": 179,
+          "rows_dropped_implicitly": 1,
+          "figures": 1,
+          "status": "ok"
+        },
+        "pass": true
+      }
+    ],
+    "vs_naive_baseline": {
+      "mode": "naive-baseline",
+      "actions": [
+        "read table",
+        "df.dropna()",
+        "df.describe()",
+        "one box plot when a group column is requested"
+      ],
+      "assumptions_tested": 0,
+      "roundtrip_checks": 0,
+      "cleaning_ledger": "none (silent df.dropna())",
+      "rows_raw": 179,
+      "rows_dropped_implicitly": 1,
+      "figures": 1,
+      "status": "ok"
+    }
+  },
+  "anomalies": [],
+  "uncertainty": "synthetic self-test fixture; 1 missing alcohol and 1 negative proline kept and flagged in audit",
+  "change_records": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicate observation rows",
+      "before_rows": 179,
+      "before_missing": {},
+      "after_rows": 178,
+      "after_missing": {},
+      "rows_removed": 1
+    }
+  ],
+  "sources": [
+    "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/wine_like.db"
+  ],
+  "numbers": {
+    "rows_raw": 179,
+    "columns_raw": 6,
+    "rows_cleaned": 178,
+    "rows_removed_total": 1,
+    "test.alcohol.method": "one-way ANOVA",
+    "test.alcohol.p": 5.785495186207118e-35,
+    "group_mean.cultivar.1.alcohol": 13.679456424160838,
+    "group_mean.cultivar.2.alcohol": 12.311157215606093,
+    "group_mean.cultivar.3.alcohol": 13.131569921497862,
+    "status": "success"
+  }
+}

@@ -1,0 +1,23 @@
+[2026-12-26T11:20:31+00:00] analysis_core 1.0.0 start case=selftest-concrete
+[2026-12-26T11:20:31+00:00] import ok rows=1034 cols=9
+[2026-12-26T11:20:31+00:00] clean ok removed=8
+[2026-12-26T11:20:31+00:00] stats ok
+[2026-12-26T11:20:32+00:00] pipeline error: name 'case_id' is not defined
+[2026-12-26T11:21:05+00:00] analysis_core 1.0.0 start case=selftest-concrete
+[2026-12-26T11:21:06+00:00] import ok rows=1034 cols=9
+[2026-12-26T11:21:06+00:00] clean ok removed=8
+[2026-12-26T11:21:06+00:00] stats ok
+[2026-12-26T11:21:06+00:00] pipeline error: report template references missing numbers: status
+[2026-12-26T11:21:06+00:00] analysis_core end status=failed
+[2026-12-26T11:21:34+00:00] analysis_core 1.0.0 start case=selftest-concrete
+[2026-12-26T11:21:34+00:00] import ok rows=1034 cols=9
+[2026-12-26T11:21:34+00:00] clean ok removed=8
+[2026-12-26T11:21:34+00:00] stats ok
+[2026-12-26T11:21:35+00:00] report ok D:\bohrium\workspace\workspace-02\agent-6aefb2fd\work\fixtures\out_concrete\06_report.md
+[2026-12-26T11:21:35+00:00] analysis_core end status=success
+[2026-12-26T11:23:41+00:00] analysis_core 1.0.0 start case=selftest-concrete
+[2026-12-26T11:23:42+00:00] import ok rows=1034 cols=9
+[2026-12-26T11:23:42+00:00] clean ok removed=8
+[2026-12-26T11:23:42+00:00] stats ok
+[2026-12-26T11:23:42+00:00] report ok D:\bohrium\workspace\workspace-02\agent-6aefb2fd\work\fixtures\out_concrete\06_report.md
+[2026-12-26T11:23:42+00:00] analysis_core end status=success

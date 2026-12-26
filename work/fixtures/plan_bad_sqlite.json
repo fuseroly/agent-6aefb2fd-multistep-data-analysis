@@ -1,0 +1,12 @@
+{
+  "case_id": "selftest-not-sqlite",
+  "input": {"kind": "sqlite", "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/iris_like.csv",
+            "query": null, "table": null},
+  "clean": [],
+  "stats": {},
+  "figures": [],
+  "report": {"template": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/submission/templates/report_template.md",
+             "title": "Not-a-sqlite self-test"},
+  "output_contract": {},
+  "uncertainty": "self-test of the non-SQLite failure path"
+}

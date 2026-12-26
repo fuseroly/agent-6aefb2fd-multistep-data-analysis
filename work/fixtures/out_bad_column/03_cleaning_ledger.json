@@ -1,0 +1,14 @@
+{
+  "ledger": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicates",
+      "before_rows": 153,
+      "before_missing": {},
+      "after_rows": 150,
+      "after_missing": {},
+      "rows_removed": 3
+    }
+  ]
+}

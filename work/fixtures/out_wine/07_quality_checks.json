@@ -1,0 +1,58 @@
+[
+  {
+    "check": "row_accounting",
+    "expected": 178,
+    "actual": 178,
+    "pass": true
+  },
+  {
+    "check": "duplicates_removed",
+    "remaining": 0,
+    "pass": true
+  },
+  {
+    "check": "recompute:group_mean.cultivar.1.alcohol",
+    "reported": 13.679456424160838,
+    "recomputed": 13.679456424160838,
+    "pass": true
+  },
+  {
+    "check": "recompute:group_mean.cultivar.2.alcohol",
+    "reported": 12.311157215606093,
+    "recomputed": 12.311157215606093,
+    "pass": true
+  },
+  {
+    "check": "recompute:group_mean.cultivar.3.alcohol",
+    "reported": 13.131569921497862,
+    "recomputed": 13.131569921497862,
+    "pass": true
+  },
+  {
+    "check": "group_columns_present",
+    "columns": [
+      "cultivar"
+    ],
+    "pass": true
+  },
+  {
+    "check": "vs_naive_baseline",
+    "baseline": {
+      "mode": "naive-baseline",
+      "actions": [
+        "read table",
+        "df.dropna()",
+        "df.describe()",
+        "one box plot when a group column is requested"
+      ],
+      "assumptions_tested": 0,
+      "roundtrip_checks": 0,
+      "cleaning_ledger": "none (silent df.dropna())",
+      "rows_raw": 179,
+      "rows_dropped_implicitly": 1,
+      "figures": 1,
+      "status": "ok"
+    },
+    "pass": true
+  }
+]

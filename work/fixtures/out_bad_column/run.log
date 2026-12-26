@@ -1,0 +1,6 @@
+[2026-12-26T11:23:50+00:00] analysis_core 1.0.0 start case=selftest-bad-column
+[2026-12-26T11:23:50+00:00] import ok rows=153 cols=5
+[2026-12-26T11:23:50+00:00] clean ok removed=3
+[2026-12-26T11:23:50+00:00] stats ok
+[2026-12-26T11:23:50+00:00] report ok D:\bohrium\workspace\workspace-02\agent-6aefb2fd\work\fixtures\out_bad_column\06_report.md
+[2026-12-26T11:23:50+00:00] analysis_core end status=partial

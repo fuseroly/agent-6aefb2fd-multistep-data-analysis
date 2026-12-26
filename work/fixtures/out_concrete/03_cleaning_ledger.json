@@ -1,0 +1,55 @@
+{
+  "ledger": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicate mix records",
+      "before_rows": 1034,
+      "before_missing": {},
+      "after_rows": 1030,
+      "after_missing": {},
+      "rows_removed": 4
+    },
+    {
+      "op": "impute",
+      "columns": [
+        "superplasticizer"
+      ],
+      "reason": "task asks to fill missing admixture with column median, recorded in ledger",
+      "before_rows": 1030,
+      "before_missing": {
+        "superplasticizer": 8
+      },
+      "imputed_values": {
+        "superplasticizer": 15.280618423220929
+      },
+      "after_rows": 1030,
+      "after_missing": {
+        "superplasticizer": 0
+      },
+      "rows_removed": 0
+    },
+    {
+      "op": "drop_outlier_iqr",
+      "columns": [
+        "strength"
+      ],
+      "reason": "remove implausible strength measurements beyond IQR bounds",
+      "before_rows": 1030,
+      "before_missing": {
+        "strength": 0
+      },
+      "bounds": {
+        "strength": [
+          16.667986176069547,
+          65.5416101133969
+        ]
+      },
+      "after_rows": 1026,
+      "after_missing": {
+        "strength": 0
+      },
+      "rows_removed": 4
+    }
+  ]
+}

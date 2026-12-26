@@ -1,0 +1,135 @@
+{
+  "columns": [
+    {
+      "column": "id",
+      "dtype": "int64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "numeric": true,
+      "min": 1.0,
+      "max": 178.0,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 44.5,
+      "q3": 133.5,
+      "iqr": 89.0,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -89.0,
+        267.0
+      ]
+    },
+    {
+      "column": "cultivar",
+      "dtype": "int64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "numeric": true,
+      "min": 1.0,
+      "max": 3.0,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.0,
+      "q3": 3.0,
+      "iqr": 2.0,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -2.0,
+        6.0
+      ]
+    },
+    {
+      "column": "alcohol",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 1,
+      "missing_pct": 0.559,
+      "unique": 177,
+      "numeric": true,
+      "min": 11.491704054463433,
+      "max": 15.316746831624256,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 12.391750359190228,
+      "q3": 13.493968037277746,
+      "iqr": 1.1022176780875181,
+      "outlier_iqr15": 1,
+      "outlier_bounds": [
+        10.73842384205895,
+        15.147294554409022
+      ]
+    },
+    {
+      "column": "malic_acid",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "numeric": true,
+      "min": 1.005094985003562,
+      "max": 4.997864441626756,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.7675328039770903,
+      "q3": 3.9431472714400604,
+      "iqr": 2.17561446746297,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -1.4958888972173647,
+        7.206568972634516
+      ]
+    },
+    {
+      "column": "ash",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "numeric": true,
+      "min": 2.0000131685562073,
+      "max": 2.99905406137388,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 2.2432229277173787,
+      "q3": 2.738752759563317,
+      "iqr": 0.49552983184593824,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        1.4999281799484714,
+        3.4820475073322243
+      ]
+    },
+    {
+      "column": "proline",
+      "dtype": "float64",
+      "n": 179,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 173,
+      "numeric": true,
+      "min": -5.0,
+      "max": 1599.0,
+      "negatives": 1,
+      "zeros": 0,
+      "q1": 630.0,
+      "q3": 1257.0,
+      "iqr": 627.0,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -310.5,
+        2197.5
+      ]
+    }
+  ],
+  "summary": {
+    "n_rows": 179,
+    "n_columns": 6,
+    "exact_duplicates": 1
+  }
+}

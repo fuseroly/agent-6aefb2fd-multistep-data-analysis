@@ -1,0 +1,54 @@
+[
+  {
+    "file": "05_figures/fig_01_scatter.png",
+    "kind": "scatter",
+    "spec": {
+      "kind": "scatter",
+      "x": "cement",
+      "y": "strength",
+      "title": "Strength vs cement (self-test)",
+      "xlabel": "Cement",
+      "ylabel": "Strength"
+    },
+    "n": 1026,
+    "aggregation": "raw points",
+    "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_concrete\\05_figures\\fig_01_scatter.png",
+    "status": "ok"
+  },
+  {
+    "file": "05_figures/fig_02_heatmap.png",
+    "kind": "heatmap",
+    "spec": {
+      "kind": "heatmap",
+      "columns": [
+        "cement",
+        "age",
+        "strength"
+      ],
+      "corr": "pearson"
+    },
+    "n": 1026,
+    "aggregation": {
+      "corr_method": "pearson",
+      "matrix": [
+        [
+          1.0,
+          -0.0813,
+          0.6925
+        ],
+        [
+          -0.0813,
+          1.0,
+          0.3141
+        ],
+        [
+          0.6925,
+          0.3141,
+          1.0
+        ]
+      ]
+    },
+    "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_concrete\\05_figures\\fig_02_heatmap.png",
+    "status": "ok"
+  }
+]

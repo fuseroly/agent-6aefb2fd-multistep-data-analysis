@@ -1,0 +1,147 @@
+{
+  "group_compare": [
+    {
+      "group_col": "cultivar",
+      "value_col": "alcohol",
+      "alpha": 0.05,
+      "n_groups": 3,
+      "groups": [
+        "1",
+        "2",
+        "3"
+      ],
+      "n_per_group": {
+        "1": 59,
+        "2": 70,
+        "3": 48
+      },
+      "normality": {
+        "1": {
+          "n": 59,
+          "method": "shapiro-wilk",
+          "W": 0.9913735924067872,
+          "p": 0.9515240291389042,
+          "normal": true
+        },
+        "2": {
+          "n": 70,
+          "method": "shapiro-wilk",
+          "W": 0.9835753180842138,
+          "p": 0.490533861671274,
+          "normal": true
+        },
+        "3": {
+          "n": 48,
+          "method": "shapiro-wilk",
+          "W": 0.98193895988954,
+          "p": 0.6611166210936359,
+          "normal": true
+        }
+      },
+      "homoscedasticity": {
+        "method": "levene",
+        "statistic": 2.3123272943016744,
+        "p": 0.10206636010610384,
+        "equal_var_ok": true
+      },
+      "test": {
+        "method": "one-way ANOVA",
+        "statistic": 128.30572023130787,
+        "p": 5.785495186207118e-35
+      },
+      "decision_rule": "all groups normal and homoscedastic -> one-way ANOVA",
+      "posthoc": [
+        {
+          "pair": [
+            "1",
+            "2"
+          ],
+          "method": "t-test + Bonferroni",
+          "p_raw": 6.4799936314831895e-31,
+          "p_adjusted": 1.943998089444957e-30,
+          "significant": true,
+          "effect_size": 2.727622086215522
+        },
+        {
+          "pair": [
+            "1",
+            "3"
+          ],
+          "method": "t-test + Bonferroni",
+          "p_raw": 5.833696646957548e-07,
+          "p_adjusted": 1.7501089940872645e-06,
+          "significant": true,
+          "effect_size": 1.034641579310918
+        },
+        {
+          "pair": [
+            "2",
+            "3"
+          ],
+          "method": "t-test + Bonferroni",
+          "p_raw": 1.1882446429923e-17,
+          "p_adjusted": 3.5647339289769e-17,
+          "significant": true,
+          "effect_size": -1.8976493442370432
+        }
+      ],
+      "multiplicity": {
+        "n_comparisons": 3,
+        "correction": "Bonferroni",
+        "alpha_family": 0.05
+      },
+      "conclusion": "significant difference (p<alpha)",
+      "status": "ok"
+    }
+  ],
+  "descriptive_groups": {
+    "group_col": "cultivar",
+    "value_cols": [
+      "alcohol"
+    ],
+    "per_group": {
+      "1": {
+        "n": 59,
+        "alcohol": {
+          "n": 59,
+          "missing": 0,
+          "mean": 13.679456424160838,
+          "sd": 0.5851710907560767,
+          "median": 13.67705695293227,
+          "q1": 13.321314491038478,
+          "q3": 14.047448592591973,
+          "min": 12.068366648737985,
+          "max": 15.316746831624256
+        }
+      },
+      "2": {
+        "n": 71,
+        "alcohol": {
+          "n": 70,
+          "missing": 1,
+          "mean": 12.311157215606093,
+          "sd": 0.41873955227344817,
+          "median": 12.255539823212585,
+          "q1": 11.998248649798283,
+          "q3": 12.575144300391512,
+          "min": 11.491704054463433,
+          "max": 13.32960945010935
+        }
+      },
+      "3": {
+        "n": 48,
+        "alcohol": {
+          "n": 48,
+          "missing": 0,
+          "mean": 13.131569921497862,
+          "sd": 0.45154393145232924,
+          "median": 13.081192810972503,
+          "q1": 12.880050201348773,
+          "q3": 13.427037476740548,
+          "min": 12.280383547923922,
+          "max": 14.230330787580364
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "group_compare": [
+    {
+      "status": "skipped",
+      "reason": "column not present",
+      "group_col": "species",
+      "value_col": "nonexistent_col"
+    }
+  ],
+  "descriptive_groups": {
+    "group_col": "species",
+    "value_cols": [
+      "nonexistent_col"
+    ],
+    "per_group": {
+      "setosa": {
+        "n": 50
+      },
+      "versicolor": {
+        "n": 50
+      },
+      "virginica": {
+        "n": 50
+      }
+    }
+  }
+}

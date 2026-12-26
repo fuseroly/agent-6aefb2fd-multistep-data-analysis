@@ -1,0 +1,102 @@
+{
+  "columns": [
+    {
+      "column": "species",
+      "dtype": "str",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "numeric": false
+    },
+    {
+      "column": "sepal_length",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 5,
+      "missing_pct": 3.268,
+      "unique": 145,
+      "numeric": true,
+      "min": 4.512241202836541,
+      "max": 7.087753140031575,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 5.118688450892196,
+      "q3": 6.465611613048326,
+      "iqr": 1.3469231621561297,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        3.0983037076580016,
+        8.48599635628252
+      ]
+    },
+    {
+      "column": "sepal_width",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 150,
+      "numeric": true,
+      "min": 2.1583353897671755,
+      "max": 3.8127319830578124,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 2.788584741808163,
+      "q3": 3.311987496264858,
+      "iqr": 0.5234027544566948,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        2.0034806101231206,
+        4.0970916279499
+      ]
+    },
+    {
+      "column": "petal_length",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 149,
+      "numeric": true,
+      "min": 0.9669884298171727,
+      "max": 9.9,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.7178571944870475,
+      "q3": 5.320129941678802,
+      "iqr": 3.602272747191755,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -3.685551926300585,
+        10.723539062466434
+      ]
+    },
+    {
+      "column": "petal_width",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 150,
+      "numeric": true,
+      "min": -0.11177811810577182,
+      "max": 2.649418431648958,
+      "negatives": 8,
+      "zeros": 0,
+      "q1": 0.3965555828398195,
+      "q3": 1.8033585562239578,
+      "iqr": 1.4068029733841383,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -1.7136488772363878,
+        3.913563016300165
+      ]
+    }
+  ],
+  "summary": {
+    "n_rows": 153,
+    "n_columns": 5,
+    "exact_duplicates": 3
+  }
+}

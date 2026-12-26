@@ -1,0 +1,476 @@
+{
+  "case_id": "selftest-iris",
+  "status": "success",
+  "skill": {
+    "name": "multistep-data-analysis",
+    "version": "1.0.0"
+  },
+  "started_at": "2026-12-26T11:23:37+00:00",
+  "finished_at": "2026-12-26T11:23:37+00:00",
+  "input": {
+    "kind": "file",
+    "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/iris_like.csv",
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "bytes": 12858,
+    "sha256": "93ec926c2a5ff8d32d37b711df8ccbc542914b6d14e1fb695b0b67c572ef7a64",
+    "snapshot_copy": "raw/iris_like.csv",
+    "header_row": true,
+    "n_rows": 153,
+    "n_columns": 5
+  },
+  "data_dictionary": [
+    {
+      "column": "species",
+      "dtype": "str",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "numeric": false
+    },
+    {
+      "column": "sepal_length",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 5,
+      "missing_pct": 3.268,
+      "unique": 145,
+      "numeric": true,
+      "min": 4.512241202836541,
+      "max": 7.087753140031575,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 5.118688450892196,
+      "q3": 6.465611613048326,
+      "iqr": 1.3469231621561297,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        3.0983037076580016,
+        8.48599635628252
+      ]
+    },
+    {
+      "column": "sepal_width",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 150,
+      "numeric": true,
+      "min": 2.1583353897671755,
+      "max": 3.8127319830578124,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 2.788584741808163,
+      "q3": 3.311987496264858,
+      "iqr": 0.5234027544566948,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        2.0034806101231206,
+        4.0970916279499
+      ]
+    },
+    {
+      "column": "petal_length",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 149,
+      "numeric": true,
+      "min": 0.9669884298171727,
+      "max": 9.9,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.7178571944870475,
+      "q3": 5.320129941678802,
+      "iqr": 3.602272747191755,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -3.685551926300585,
+        10.723539062466434
+      ]
+    },
+    {
+      "column": "petal_width",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 150,
+      "numeric": true,
+      "min": -0.11177811810577182,
+      "max": 2.649418431648958,
+      "negatives": 8,
+      "zeros": 0,
+      "q1": 0.3965555828398195,
+      "q3": 1.8033585562239578,
+      "iqr": 1.4068029733841383,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -1.7136488772363878,
+        3.913563016300165
+      ]
+    }
+  ],
+  "audit_summary": {
+    "n_rows": 153,
+    "n_columns": 5,
+    "exact_duplicates": 3
+  },
+  "cleaning": {
+    "rules": [
+      {
+        "op": "drop_duplicates",
+        "reason": "exact duplicate rows must be removed before inference"
+      },
+      {
+        "op": "drop_outlier_iqr",
+        "columns": [
+          "petal_length"
+        ],
+        "mult": 1.5,
+        "reason": "remove implausible petal_length measurements beyond IQR bounds"
+      }
+    ],
+    "ledger": [
+      {
+        "op": "drop_duplicates",
+        "columns": [],
+        "reason": "exact duplicate rows must be removed before inference",
+        "before_rows": 153,
+        "before_missing": {},
+        "after_rows": 150,
+        "after_missing": {},
+        "rows_removed": 3
+      },
+      {
+        "op": "drop_outlier_iqr",
+        "columns": [
+          "petal_length"
+        ],
+        "reason": "remove implausible petal_length measurements beyond IQR bounds",
+        "before_rows": 150,
+        "before_missing": {
+          "petal_length": 0
+        },
+        "bounds": {
+          "petal_length": [
+            -3.7366349651069624,
+            10.748188669406197
+          ]
+        },
+        "after_rows": 150,
+        "after_missing": {
+          "petal_length": 0
+        },
+        "rows_removed": 0
+      }
+    ]
+  },
+  "statistics": {
+    "group_compare": [
+      {
+        "group_col": "species",
+        "value_col": "sepal_length",
+        "alpha": 0.05,
+        "n_groups": 3,
+        "groups": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "n_per_group": {
+          "setosa": 48,
+          "versicolor": 48,
+          "virginica": 49
+        },
+        "normality": {
+          "setosa": {
+            "n": 48,
+            "method": "shapiro-wilk",
+            "W": 0.9822857003314415,
+            "p": 0.6760759994110034,
+            "normal": true
+          },
+          "versicolor": {
+            "n": 48,
+            "method": "shapiro-wilk",
+            "W": 0.9771061251970337,
+            "p": 0.46456394784911953,
+            "normal": true
+          },
+          "virginica": {
+            "n": 49,
+            "method": "shapiro-wilk",
+            "W": 0.9778585348361727,
+            "p": 0.4791245980235482,
+            "normal": true
+          }
+        },
+        "homoscedasticity": {
+          "method": "levene",
+          "statistic": 0.7437972283397507,
+          "p": 0.47714816883734884,
+          "equal_var_ok": true
+        },
+        "test": {
+          "method": "one-way ANOVA",
+          "statistic": 497.4110307449712,
+          "p": 7.2161482220462145e-65
+        },
+        "decision_rule": "all groups normal and homoscedastic -> one-way ANOVA",
+        "posthoc": [
+          {
+            "pair": [
+              "setosa",
+              "versicolor"
+            ],
+            "method": "t-test + Bonferroni",
+            "p_raw": 9.766251454648902e-34,
+            "p_adjusted": 2.9298754363946707e-33,
+            "significant": true,
+            "effect_size": -3.852620896409072
+          },
+          {
+            "pair": [
+              "setosa",
+              "virginica"
+            ],
+            "method": "t-test + Bonferroni",
+            "p_raw": 4.8859077695217555e-54,
+            "p_adjusted": 1.4657723308565265e-53,
+            "significant": true,
+            "effect_size": -6.736729323243749
+          },
+          {
+            "pair": [
+              "versicolor",
+              "virginica"
+            ],
+            "method": "t-test + Bonferroni",
+            "p_raw": 8.429397241374281e-21,
+            "p_adjusted": 2.5288191724122844e-20,
+            "significant": true,
+            "effect_size": -2.4429236255710487
+          }
+        ],
+        "multiplicity": {
+          "n_comparisons": 3,
+          "correction": "Bonferroni",
+          "alpha_family": 0.05
+        },
+        "conclusion": "significant difference (p<alpha)",
+        "status": "ok"
+      }
+    ],
+    "descriptive_groups": {
+      "group_col": "species",
+      "value_cols": [
+        "sepal_length"
+      ],
+      "per_group": {
+        "setosa": {
+          "n": 50,
+          "sepal_length": {
+            "n": 48,
+            "missing": 2,
+            "mean": 4.963580315102157,
+            "sd": 0.21056826506372756,
+            "median": 4.96617683058588,
+            "q1": 4.829237769152527,
+            "q3": 5.115692023223634,
+            "min": 4.512241202836541,
+            "max": 5.394772814102609
+          }
+        },
+        "versicolor": {
+          "n": 50,
+          "sepal_length": {
+            "n": 48,
+            "missing": 2,
+            "mean": 5.918369333087784,
+            "sd": 0.2801765066160046,
+            "median": 5.914962645429634,
+            "q1": 5.751001796127378,
+            "q3": 6.037312597062469,
+            "min": 5.327177622850475,
+            "max": 6.626266792310102
+          }
+        },
+        "virginica": {
+          "n": 50,
+          "sepal_length": {
+            "n": 49,
+            "missing": 1,
+            "mean": 6.587389656056675,
+            "sd": 0.26753166312246845,
+            "median": 6.585804201401826,
+            "q1": 6.460106928487627,
+            "q3": 6.7767124102247625,
+            "min": 5.858867790539587,
+            "max": 7.087753140031575
+          }
+        }
+      }
+    }
+  },
+  "figures": [
+    {
+      "file": "05_figures/fig_01_box.png",
+      "kind": "box",
+      "spec": {
+        "kind": "box",
+        "x": "species",
+        "y": "sepal_length",
+        "title": "Sepal length by species (self-test)",
+        "xlabel": "Species",
+        "ylabel": "Sepal length"
+      },
+      "n": 150,
+      "aggregation": {
+        "per_group_n": [
+          48,
+          48,
+          49
+        ],
+        "per_group_median": [
+          4.96617683058588,
+          5.914962645429634,
+          6.585804201401826
+        ]
+      },
+      "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_iris\\05_figures\\fig_01_box.png",
+      "status": "ok"
+    }
+  ],
+  "report": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_iris\\06_report.md",
+  "quality": {
+    "roundtrip_checks": [
+      {
+        "check": "row_accounting",
+        "expected": 150,
+        "actual": 150,
+        "pass": true
+      },
+      {
+        "check": "duplicates_removed",
+        "remaining": 0,
+        "pass": true
+      },
+      {
+        "check": "recompute:group_mean.species.setosa.sepal_length",
+        "reported": 4.963580315102157,
+        "recomputed": 4.963580315102157,
+        "pass": true
+      },
+      {
+        "check": "recompute:group_mean.species.versicolor.sepal_length",
+        "reported": 5.918369333087784,
+        "recomputed": 5.9183693330877825,
+        "pass": true
+      },
+      {
+        "check": "recompute:group_mean.species.virginica.sepal_length",
+        "reported": 6.587389656056675,
+        "recomputed": 6.587389656056675,
+        "pass": true
+      },
+      {
+        "check": "group_columns_present",
+        "columns": [
+          "species"
+        ],
+        "pass": true
+      },
+      {
+        "check": "vs_naive_baseline",
+        "baseline": {
+          "mode": "naive-baseline",
+          "actions": [
+            "read table",
+            "df.dropna()",
+            "df.describe()",
+            "one box plot when a group column is requested"
+          ],
+          "assumptions_tested": 0,
+          "roundtrip_checks": 0,
+          "cleaning_ledger": "none (silent df.dropna())",
+          "rows_raw": 153,
+          "rows_dropped_implicitly": 5,
+          "figures": 1,
+          "status": "ok"
+        },
+        "pass": true
+      }
+    ],
+    "vs_naive_baseline": {
+      "mode": "naive-baseline",
+      "actions": [
+        "read table",
+        "df.dropna()",
+        "df.describe()",
+        "one box plot when a group column is requested"
+      ],
+      "assumptions_tested": 0,
+      "roundtrip_checks": 0,
+      "cleaning_ledger": "none (silent df.dropna())",
+      "rows_raw": 153,
+      "rows_dropped_implicitly": 5,
+      "figures": 1,
+      "status": "ok"
+    }
+  },
+  "anomalies": [],
+  "uncertainty": "synthetic self-test fixture; 5 missing sepal_length values kept and flagged",
+  "change_records": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicate rows must be removed before inference",
+      "before_rows": 153,
+      "before_missing": {},
+      "after_rows": 150,
+      "after_missing": {},
+      "rows_removed": 3
+    },
+    {
+      "op": "drop_outlier_iqr",
+      "columns": [
+        "petal_length"
+      ],
+      "reason": "remove implausible petal_length measurements beyond IQR bounds",
+      "before_rows": 150,
+      "before_missing": {
+        "petal_length": 0
+      },
+      "bounds": {
+        "petal_length": [
+          -3.7366349651069624,
+          10.748188669406197
+        ]
+      },
+      "after_rows": 150,
+      "after_missing": {
+        "petal_length": 0
+      },
+      "rows_removed": 0
+    }
+  ],
+  "sources": [
+    "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/iris_like.csv"
+  ],
+  "numbers": {
+    "rows_raw": 153,
+    "columns_raw": 5,
+    "rows_cleaned": 150,
+    "rows_removed_total": 3,
+    "test.sepal_length.method": "one-way ANOVA",
+    "test.sepal_length.p": 7.2161482220462145e-65,
+    "group_mean.species.setosa.sepal_length": 4.963580315102157,
+    "group_mean.species.versicolor.sepal_length": 5.918369333087784,
+    "group_mean.species.virginica.sepal_length": 6.587389656056675,
+    "status": "success"
+  }
+}

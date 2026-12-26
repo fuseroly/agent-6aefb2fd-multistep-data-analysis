@@ -1,0 +1,25 @@
+{
+  "case_id": "selftest-concrete",
+  "input": {"kind": "file", "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/concrete_like.csv"},
+  "clean": [
+    {"op": "drop_duplicates", "reason": "exact duplicate mix records"},
+    {"op": "impute", "columns": ["superplasticizer"], "strategy": "median",
+     "reason": "task asks to fill missing admixture with column median, recorded in ledger"},
+    {"op": "drop_outlier_iqr", "columns": ["strength"], "mult": 1.5,
+     "reason": "remove implausible strength measurements beyond IQR bounds"}
+  ],
+  "stats": {
+    "correlate": {"columns": ["cement", "age", "strength"], "method": "pearson"},
+    "regression": {"y": "strength", "X": ["cement", "age"]}
+  },
+  "figures": [
+    {"kind": "scatter", "x": "cement", "y": "strength",
+     "title": "Strength vs cement (self-test)", "xlabel": "Cement",
+     "ylabel": "Strength"},
+    {"kind": "heatmap", "columns": ["cement", "age", "strength"], "corr": "pearson"}
+  ],
+  "report": {"template": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/submission/templates/report_template.md",
+             "title": "Concrete-like self-test report"},
+  "output_contract": {},
+  "uncertainty": "synthetic self-test fixture; imputation is column-median and documented"
+}

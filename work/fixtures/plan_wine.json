@@ -1,0 +1,21 @@
+{
+  "case_id": "selftest-wine",
+  "input": {"kind": "sqlite", "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/wine_like.db",
+            "query": null, "table": "observations"},
+  "clean": [
+    {"op": "drop_duplicates", "reason": "exact duplicate observation rows"}
+  ],
+  "stats": {
+    "group_compare": {"group_col": "cultivar", "value_cols": ["alcohol"],
+                      "alpha": 0.05, "describe": true}
+  },
+  "figures": [
+    {"kind": "box", "x": "cultivar", "y": "alcohol",
+     "title": "Alcohol by cultivar (self-test)", "xlabel": "Cultivar",
+     "ylabel": "Alcohol"}
+  ],
+  "report": {"template": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/submission/templates/report_template.md",
+             "title": "Wine-like self-test report"},
+  "output_contract": {},
+  "uncertainty": "synthetic self-test fixture; 1 missing alcohol and 1 negative proline kept and flagged in audit"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "file": "05_figures/fig_01_box.png",
+    "kind": "box",
+    "spec": {
+      "kind": "box",
+      "x": "species",
+      "y": "sepal_length",
+      "title": "Sepal length by species (self-test)",
+      "xlabel": "Species",
+      "ylabel": "Sepal length"
+    },
+    "n": 150,
+    "aggregation": {
+      "per_group_n": [
+        48,
+        48,
+        49
+      ],
+      "per_group_median": [
+        4.96617683058588,
+        5.914962645429634,
+        6.585804201401826
+      ]
+    },
+    "path": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_iris\\05_figures\\fig_01_box.png",
+    "status": "ok"
+  }
+]

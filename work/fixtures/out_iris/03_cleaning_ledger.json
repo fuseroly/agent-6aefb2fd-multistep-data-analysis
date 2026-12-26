@@ -1,0 +1,36 @@
+{
+  "ledger": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicate rows must be removed before inference",
+      "before_rows": 153,
+      "before_missing": {},
+      "after_rows": 150,
+      "after_missing": {},
+      "rows_removed": 3
+    },
+    {
+      "op": "drop_outlier_iqr",
+      "columns": [
+        "petal_length"
+      ],
+      "reason": "remove implausible petal_length measurements beyond IQR bounds",
+      "before_rows": 150,
+      "before_missing": {
+        "petal_length": 0
+      },
+      "bounds": {
+        "petal_length": [
+          -3.7366349651069624,
+          10.748188669406197
+        ]
+      },
+      "after_rows": 150,
+      "after_missing": {
+        "petal_length": 0
+      },
+      "rows_removed": 0
+    }
+  ]
+}

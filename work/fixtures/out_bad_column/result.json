@@ -1,0 +1,267 @@
+{
+  "case_id": "selftest-bad-column",
+  "status": "partial",
+  "skill": {
+    "name": "multistep-data-analysis",
+    "version": "1.0.0"
+  },
+  "started_at": "2026-12-26T11:23:50+00:00",
+  "finished_at": "2026-12-26T11:23:50+00:00",
+  "input": {
+    "kind": "file",
+    "file": "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/iris_like.csv",
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "bytes": 12858,
+    "sha256": "93ec926c2a5ff8d32d37b711df8ccbc542914b6d14e1fb695b0b67c572ef7a64",
+    "snapshot_copy": "raw/iris_like.csv",
+    "header_row": true,
+    "n_rows": 153,
+    "n_columns": 5
+  },
+  "data_dictionary": [
+    {
+      "column": "species",
+      "dtype": "str",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "numeric": false
+    },
+    {
+      "column": "sepal_length",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 5,
+      "missing_pct": 3.268,
+      "unique": 145,
+      "numeric": true,
+      "min": 4.512241202836541,
+      "max": 7.087753140031575,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 5.118688450892196,
+      "q3": 6.465611613048326,
+      "iqr": 1.3469231621561297,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        3.0983037076580016,
+        8.48599635628252
+      ]
+    },
+    {
+      "column": "sepal_width",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 150,
+      "numeric": true,
+      "min": 2.1583353897671755,
+      "max": 3.8127319830578124,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 2.788584741808163,
+      "q3": 3.311987496264858,
+      "iqr": 0.5234027544566948,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        2.0034806101231206,
+        4.0970916279499
+      ]
+    },
+    {
+      "column": "petal_length",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 149,
+      "numeric": true,
+      "min": 0.9669884298171727,
+      "max": 9.9,
+      "negatives": 0,
+      "zeros": 0,
+      "q1": 1.7178571944870475,
+      "q3": 5.320129941678802,
+      "iqr": 3.602272747191755,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -3.685551926300585,
+        10.723539062466434
+      ]
+    },
+    {
+      "column": "petal_width",
+      "dtype": "float64",
+      "n": 153,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 150,
+      "numeric": true,
+      "min": -0.11177811810577182,
+      "max": 2.649418431648958,
+      "negatives": 8,
+      "zeros": 0,
+      "q1": 0.3965555828398195,
+      "q3": 1.8033585562239578,
+      "iqr": 1.4068029733841383,
+      "outlier_iqr15": 0,
+      "outlier_bounds": [
+        -1.7136488772363878,
+        3.913563016300165
+      ]
+    }
+  ],
+  "audit_summary": {
+    "n_rows": 153,
+    "n_columns": 5,
+    "exact_duplicates": 3
+  },
+  "cleaning": {
+    "rules": [
+      {
+        "op": "drop_duplicates",
+        "reason": "exact duplicates"
+      }
+    ],
+    "ledger": [
+      {
+        "op": "drop_duplicates",
+        "columns": [],
+        "reason": "exact duplicates",
+        "before_rows": 153,
+        "before_missing": {},
+        "after_rows": 150,
+        "after_missing": {},
+        "rows_removed": 3
+      }
+    ]
+  },
+  "statistics": {
+    "group_compare": [
+      {
+        "status": "skipped",
+        "reason": "column not present",
+        "group_col": "species",
+        "value_col": "nonexistent_col"
+      }
+    ],
+    "descriptive_groups": {
+      "group_col": "species",
+      "value_cols": [
+        "nonexistent_col"
+      ],
+      "per_group": {
+        "setosa": {
+          "n": 50
+        },
+        "versicolor": {
+          "n": 50
+        },
+        "virginica": {
+          "n": 50
+        }
+      }
+    }
+  },
+  "figures": [],
+  "report": "D:\\bohrium\\workspace\\workspace-02\\agent-6aefb2fd\\work\\fixtures\\out_bad_column\\06_report.md",
+  "quality": {
+    "roundtrip_checks": [
+      {
+        "check": "row_accounting",
+        "expected": 150,
+        "actual": 150,
+        "pass": true
+      },
+      {
+        "check": "duplicates_removed",
+        "remaining": 0,
+        "pass": true
+      },
+      {
+        "check": "group_columns_present",
+        "columns": [
+          "species"
+        ],
+        "pass": true
+      },
+      {
+        "check": "vs_naive_baseline",
+        "baseline": {
+          "mode": "naive-baseline",
+          "actions": [
+            "read table",
+            "df.dropna()",
+            "df.describe()",
+            "one box plot when a group column is requested"
+          ],
+          "assumptions_tested": 0,
+          "roundtrip_checks": 0,
+          "cleaning_ledger": "none (silent df.dropna())",
+          "rows_raw": 153,
+          "rows_dropped_implicitly": 5,
+          "figures": 1,
+          "status": "ok"
+        },
+        "pass": true
+      }
+    ],
+    "vs_naive_baseline": {
+      "mode": "naive-baseline",
+      "actions": [
+        "read table",
+        "df.dropna()",
+        "df.describe()",
+        "one box plot when a group column is requested"
+      ],
+      "assumptions_tested": 0,
+      "roundtrip_checks": 0,
+      "cleaning_ledger": "none (silent df.dropna())",
+      "rows_raw": 153,
+      "rows_dropped_implicitly": 5,
+      "figures": 1,
+      "status": "ok"
+    }
+  },
+  "anomalies": [
+    {
+      "stage": "stats",
+      "skipped": {
+        "path": "group_compare[0]",
+        "reason": "column not present",
+        "detail": {
+          "status": "skipped",
+          "reason": "column not present",
+          "group_col": "species",
+          "value_col": "nonexistent_col"
+        }
+      }
+    }
+  ],
+  "uncertainty": "self-test of the missing-column failure path",
+  "change_records": [
+    {
+      "op": "drop_duplicates",
+      "columns": [],
+      "reason": "exact duplicates",
+      "before_rows": 153,
+      "before_missing": {},
+      "after_rows": 150,
+      "after_missing": {},
+      "rows_removed": 3
+    }
+  ],
+  "sources": [
+    "D:/bohrium/workspace/workspace-02/agent-6aefb2fd/work/fixtures/iris_like.csv"
+  ],
+  "numbers": {
+    "rows_raw": 153,
+    "columns_raw": 5,
+    "rows_cleaned": 150,
+    "rows_removed_total": 3,
+    "status": "partial"
+  }
+}

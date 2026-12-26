@@ -1,0 +1,147 @@
+{
+  "group_compare": [
+    {
+      "group_col": "species",
+      "value_col": "sepal_length",
+      "alpha": 0.05,
+      "n_groups": 3,
+      "groups": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "n_per_group": {
+        "setosa": 48,
+        "versicolor": 48,
+        "virginica": 49
+      },
+      "normality": {
+        "setosa": {
+          "n": 48,
+          "method": "shapiro-wilk",
+          "W": 0.9822857003314415,
+          "p": 0.6760759994110034,
+          "normal": true
+        },
+        "versicolor": {
+          "n": 48,
+          "method": "shapiro-wilk",
+          "W": 0.9771061251970337,
+          "p": 0.46456394784911953,
+          "normal": true
+        },
+        "virginica": {
+          "n": 49,
+          "method": "shapiro-wilk",
+          "W": 0.9778585348361727,
+          "p": 0.4791245980235482,
+          "normal": true
+        }
+      },
+      "homoscedasticity": {
+        "method": "levene",
+        "statistic": 0.7437972283397507,
+        "p": 0.47714816883734884,
+        "equal_var_ok": true
+      },
+      "test": {
+        "method": "one-way ANOVA",
+        "statistic": 497.4110307449712,
+        "p": 7.2161482220462145e-65
+      },
+      "decision_rule": "all groups normal and homoscedastic -> one-way ANOVA",
+      "posthoc": [
+        {
+          "pair": [
+            "setosa",
+            "versicolor"
+          ],
+          "method": "t-test + Bonferroni",
+          "p_raw": 9.766251454648902e-34,
+          "p_adjusted": 2.9298754363946707e-33,
+          "significant": true,
+          "effect_size": -3.852620896409072
+        },
+        {
+          "pair": [
+            "setosa",
+            "virginica"
+          ],
+          "method": "t-test + Bonferroni",
+          "p_raw": 4.8859077695217555e-54,
+          "p_adjusted": 1.4657723308565265e-53,
+          "significant": true,
+          "effect_size": -6.736729323243749
+        },
+        {
+          "pair": [
+            "versicolor",
+            "virginica"
+          ],
+          "method": "t-test + Bonferroni",
+          "p_raw": 8.429397241374281e-21,
+          "p_adjusted": 2.5288191724122844e-20,
+          "significant": true,
+          "effect_size": -2.4429236255710487
+        }
+      ],
+      "multiplicity": {
+        "n_comparisons": 3,
+        "correction": "Bonferroni",
+        "alpha_family": 0.05
+      },
+      "conclusion": "significant difference (p<alpha)",
+      "status": "ok"
+    }
+  ],
+  "descriptive_groups": {
+    "group_col": "species",
+    "value_cols": [
+      "sepal_length"
+    ],
+    "per_group": {
+      "setosa": {
+        "n": 50,
+        "sepal_length": {
+          "n": 48,
+          "missing": 2,
+          "mean": 4.963580315102157,
+          "sd": 0.21056826506372756,
+          "median": 4.96617683058588,
+          "q1": 4.829237769152527,
+          "q3": 5.115692023223634,
+          "min": 4.512241202836541,
+          "max": 5.394772814102609
+        }
+      },
+      "versicolor": {
+        "n": 50,
+        "sepal_length": {
+          "n": 48,
+          "missing": 2,
+          "mean": 5.918369333087784,
+          "sd": 0.2801765066160046,
+          "median": 5.914962645429634,
+          "q1": 5.751001796127378,
+          "q3": 6.037312597062469,
+          "min": 5.327177622850475,
+          "max": 6.626266792310102
+        }
+      },
+      "virginica": {
+        "n": 50,
+        "sepal_length": {
+          "n": 49,
+          "missing": 1,
+          "mean": 6.587389656056675,
+          "sd": 0.26753166312246845,
+          "median": 6.585804201401826,
+          "q1": 6.460106928487627,
+          "q3": 6.7767124102247625,
+          "min": 5.858867790539587,
+          "max": 7.087753140031575
+        }
+      }
+    }
+  }
+}
